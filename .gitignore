@@ -1,0 +1,11 @@
+# Entornos virtuales y cachés de Python
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+
+# Datos que genera la API al usarla
+empleados.json
+
+# Material de la universidad
+docs/
