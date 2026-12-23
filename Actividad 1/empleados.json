@@ -1,0 +1,43 @@
+{
+  "empleados": [
+    {
+      "nombre": "Marcos",
+      "email": "marcosejemplo@gmail.com",
+      "cargo": "desarrollador",
+      "activo": true,
+      "id": 1
+    },
+    {
+      "nombre": "Juan",
+      "email": "juanejemplo@gmail.com",
+      "cargo": "manager",
+      "activo": false,
+      "id": 2
+    },
+    {
+      "nombre": "Ana",
+      "email": "anaejemplo@gmail.com",
+      "cargo": "soporte",
+      "activo": true,
+      "id": 3
+    }
+  ],
+  "contratos": [
+    {
+      "fecha_inicio": "2026-12-25",
+      "fecha_fin": null,
+      "salario_anual": 33000.0,
+      "tipo": "indefinido",
+      "id_contrato": 1,
+      "id_empleado": 1
+    },
+    {
+      "fecha_inicio": "2026-12-15",
+      "fecha_fin": "2026-12-22",
+      "salario_anual": 22000.0,
+      "tipo": "temporal",
+      "id_contrato": 2,
+      "id_empleado": 1
+    }
+  ]
+}
