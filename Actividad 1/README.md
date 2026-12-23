@@ -28,6 +28,8 @@ uvicorn main:app --reload
 
 La API queda en <http://127.0.0.1:8000> y la documentación interactiva en <http://127.0.0.1:8000/docs>.
 
+![Documentación interactiva de la API con todos los endpoints](resources/api-docs.png)
+
 ## Endpoints
 
 | Método y ruta | Qué hace |
@@ -63,14 +65,31 @@ pytest
 
 Usan un fichero temporal, así que no modifican `empleados.json`.
 
+## Desarrollo con subagentes
+
+El proyecto se ha desarrollado con Claude Code y cinco subagentes. La conversación principal actúa de orquestador: los lanza uno detrás de otro y pide aprobación humana de la especificación antes de seguir.
+
+| Orden | Subagente | Qué hace |
+|---|---|---|
+| 1 | [`planificador`](.claude/agents/planificador.md) | Convierte el enunciado en especificación y plan |
+| 2 | [`tester`](.claude/agents/tester.md) | Escribe las pruebas antes que el código |
+| 3 | [`desarrollador`](.claude/agents/desarrollador.md) | Escribe el código que hace pasar las pruebas |
+| 4 | [`qa`](.claude/agents/qa.md) | Ejecuta la API e intenta romperla |
+| 5 | [`validador`](.claude/agents/validador.md) | Comprueba que se cumplen el enunciado y la rúbrica |
+
+- [`AGENTS.md`](AGENTS.md): instrucciones del orquestador.
+- [`RULES.md`](RULES.md): reglas comunes a todos los agentes.
+- [`specs/`](specs/): especificación y plan resultantes.
+
 ## Extra: interfaz web
 
 **No la pide el enunciado**: es un añadido voluntario. Es una página sencilla en HTML, CSS y JavaScript (carpeta `static/`) que usa los endpoints anteriores, sin cambiarlos ni instalar nada más.
 
 Con la API arrancada, se abre en <http://127.0.0.1:8000/web/>.
 
-Permite:
+![Interfaz web con la lista de empleados, el formulario de alta y los contratos de un empleado](resources/web.png)
 
+Permite:
 - ver los empleados y filtrarlos por cargo y estado;
 - crear, editar y dar de baja empleados, y reactivarlos editándolos;
 - ver los contratos de un empleado, filtrar los vencidos y registrar otros nuevos.
