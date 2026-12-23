@@ -62,3 +62,17 @@ pytest
 ```
 
 Usan un fichero temporal, así que no modifican `empleados.json`.
+
+## Extra: interfaz web
+
+**No la pide el enunciado**: es un añadido voluntario. Es una página sencilla en HTML, CSS y JavaScript (carpeta `static/`) que usa los endpoints anteriores, sin cambiarlos ni instalar nada más.
+
+Con la API arrancada, se abre en <http://127.0.0.1:8000/web/>.
+
+Permite:
+
+- ver los empleados y filtrarlos por cargo y estado;
+- crear, editar y dar de baja empleados, y reactivarlos editándolos;
+- ver los contratos de un empleado, filtrar los vencidos y registrar otros nuevos.
+
+Los contratos no se pueden editar ni borrar, porque la API no tiene endpoints para ello.

@@ -1,0 +1,313 @@
+:root {
+  --texto: #1f2933;
+  --suave: #52606d;
+  --borde: #cbd2d9;
+  --control: #7b8794;
+  --fondo: #f3f5f8;
+  --principal: #1d4ed8;
+  --error: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Sin esto, los display de más abajo anularían el atributo hidden. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+header {
+  padding: 1rem;
+  background: #1e3a5f;
+  color: #fff;
+}
+
+h1 {
+  max-width: 74rem;
+  margin: 0 auto;
+  font-size: 1.4rem;
+}
+
+h2,
+h3 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+main > *,
+.columnas > * {
+  min-width: 0;
+}
+
+.tarjeta {
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+}
+
+.columnas {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Resultado de cada operación: siempre a la vista. */
+#aviso {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+#aviso:not(:empty) {
+  padding: 0.75rem 1rem;
+  background: #dcfce7;
+  color: #14532d;
+  border-bottom: 1px solid currentColor;
+}
+
+#aviso.error:not(:empty) {
+  background: #fee4e2;
+  color: #7a271a;
+}
+
+/* Formularios */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.campo {
+  margin-bottom: 0.9rem;
+}
+
+.campo > label:not(.casilla) {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-weight: 600;
+}
+
+.casilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.casilla input {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+form input:not([type="checkbox"]),
+form select {
+  width: 100%;
+}
+
+input:not([type="checkbox"]),
+select {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.6rem;
+  background: #fff;
+  border: 1px solid var(--control);
+  border-radius: 0.3rem;
+}
+
+[aria-invalid="true"] {
+  border: 2px solid var(--error) !important;
+}
+
+.error-campo {
+  margin: 0;
+  color: var(--error);
+  font-size: 0.9rem;
+}
+
+.mensaje {
+  margin: 0.5rem 0;
+  color: var(--suave);
+  overflow-wrap: anywhere;
+}
+
+.mensaje.error {
+  color: var(--error);
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+button {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.75rem;
+  background: #fff;
+  border: 1px solid var(--control);
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--fondo);
+}
+
+button.principal {
+  background: var(--principal);
+  border-color: var(--principal);
+  color: #fff;
+}
+
+button.principal:hover {
+  background: #1e40af;
+}
+
+button.peligro {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Tablas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+th {
+  color: var(--suave);
+  font-size: 0.9rem;
+  overflow-wrap: normal;
+}
+
+/* Reparto fijo: los datos cortos caben en una línea y los muy largos se parten
+   dentro de su columna. Nombre se queda con el espacio restante. */
+#tabla-empleados {
+  table-layout: fixed;
+}
+
+#tabla-empleados th:nth-child(1) {
+  width: 3rem;
+}
+
+#tabla-empleados th:nth-child(3) {
+  width: 28%;
+}
+
+#tabla-empleados th:nth-child(4) {
+  width: 8.5rem;
+}
+
+#tabla-empleados th:nth-child(5) {
+  width: 5.5rem;
+}
+
+#tabla-empleados th:nth-child(6) {
+  width: 13rem;
+}
+
+tr.elegida {
+  background: #e0eaff;
+}
+
+.mayuscula {
+  text-transform: capitalize;
+}
+
+@media (min-width: 64rem) {
+  .columnas {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+  }
+}
+
+/* Con menos ancho, la tabla de empleados no cabe al lado del formulario. */
+@media (min-width: 77rem) {
+  main {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    align-items: start;
+  }
+
+  .ancha {
+    grid-column: 1 / -1;
+  }
+}
+
+/* En pantalla estrecha, cada fila se muestra como una ficha. */
+@media (max-width: 60rem) {
+  thead {
+    display: none;
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+
+  tr {
+    padding: 0.5rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--borde);
+    border-radius: 0.3rem;
+  }
+
+  td {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    padding: 0.25rem 0;
+    border: 0;
+  }
+
+  td::before {
+    content: attr(data-etiqueta);
+    color: var(--suave);
+    font-weight: 600;
+  }
+}

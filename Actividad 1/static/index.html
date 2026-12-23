@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empleados y contratos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Directorio de empleados y contratos</h1>
+  </header>
+
+  <p id="aviso" role="status"></p>
+
+  <main id="contenido">
+    <section class="tarjeta" aria-labelledby="titulo-empleados">
+      <h2 id="titulo-empleados" tabindex="-1">Empleados</h2>
+      <div class="filtros">
+        <div class="campo">
+          <label for="filtro-cargo">Cargo</label>
+          <select id="filtro-cargo" autocomplete="off">
+            <option value="">Todos</option>
+            <option value="desarrollador">Desarrollador</option>
+            <option value="analista">Analista</option>
+            <option value="manager">Manager</option>
+            <option value="soporte">Soporte</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtro-activo">Estado</label>
+          <select id="filtro-activo" autocomplete="off">
+            <option value="">Todos</option>
+            <option value="true">Activos</option>
+            <option value="false">De baja</option>
+          </select>
+        </div>
+      </div>
+      <p id="mensaje-empleados" class="mensaje" role="status">Cargando…</p>
+      <table id="tabla-empleados" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Email</th>
+            <th scope="col">Cargo</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="filas-empleados"></tbody>
+      </table>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Nuevo empleado</h2>
+      <form id="form-empleado" autocomplete="off">
+        <div class="campo">
+          <label for="empleado-nombre">Nombre</label>
+          <input id="empleado-nombre" name="nombre" required aria-describedby="error-empleado-nombre">
+          <p id="error-empleado-nombre" class="error-campo"></p>
+        </div>
+        <div class="campo">
+          <label for="empleado-email">Email</label>
+          <!-- No es type="email": la validación del formato es la de la API. -->
+          <input id="empleado-email" name="email" inputmode="email" required aria-describedby="error-empleado-email">
+          <p id="error-empleado-email" class="error-campo"></p>
+        </div>
+        <div class="campo">
+          <label for="empleado-cargo">Cargo</label>
+          <select id="empleado-cargo" name="cargo" required aria-describedby="error-empleado-cargo">
+            <option value="">Elige un cargo</option>
+            <option value="desarrollador">Desarrollador</option>
+            <option value="analista">Analista</option>
+            <option value="manager">Manager</option>
+            <option value="soporte">Soporte</option>
+          </select>
+          <p id="error-empleado-cargo" class="error-campo"></p>
+        </div>
+        <div class="campo">
+          <label class="casilla" for="empleado-activo">
+            <input id="empleado-activo" name="activo" type="checkbox" checked aria-describedby="error-empleado-activo">
+            Activo
+          </label>
+          <p id="error-empleado-activo" class="error-campo"></p>
+        </div>
+        <div class="botones">
+          <button id="guardar-empleado" type="submit" class="principal">Crear empleado</button>
+          <button id="cancelar-edicion" type="button" hidden>Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="contratos" class="tarjeta ancha" aria-labelledby="titulo-contratos" hidden>
+      <h2 id="titulo-contratos" tabindex="-1">Contratos</h2>
+      <div class="columnas">
+        <div>
+          <label class="casilla" for="filtro-vencidos">
+            <input id="filtro-vencidos" type="checkbox" autocomplete="off">
+            Mostrar solo los vencidos
+          </label>
+          <p id="mensaje-contratos" class="mensaje" role="status"></p>
+          <table id="tabla-contratos" hidden>
+            <thead>
+              <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Inicio</th>
+                <th scope="col">Fin</th>
+                <th scope="col">Salario anual</th>
+              </tr>
+            </thead>
+            <tbody id="filas-contratos"></tbody>
+          </table>
+        </div>
+
+        <form id="form-contrato" autocomplete="off" aria-labelledby="titulo-nuevo-contrato">
+          <h3 id="titulo-nuevo-contrato">Nuevo contrato</h3>
+          <div class="campo">
+            <label for="contrato-tipo">Tipo</label>
+            <select id="contrato-tipo" name="tipo" required aria-describedby="error-contrato-tipo">
+              <option value="">Elige un tipo</option>
+              <option value="indefinido">Indefinido</option>
+              <option value="temporal">Temporal</option>
+              <option value="prácticas">Prácticas</option>
+            </select>
+            <p id="error-contrato-tipo" class="error-campo"></p>
+          </div>
+          <div class="campo">
+            <label for="contrato-fecha-inicio">Fecha de inicio</label>
+            <input id="contrato-fecha-inicio" name="fecha_inicio" type="date" required aria-describedby="error-contrato-fecha-inicio">
+            <p id="error-contrato-fecha-inicio" class="error-campo"></p>
+          </div>
+          <div id="grupo-fecha-fin" class="campo" hidden>
+            <label for="contrato-fecha-fin">Fecha de fin</label>
+            <input id="contrato-fecha-fin" name="fecha_fin" type="date" aria-describedby="error-contrato-fecha-fin">
+            <p id="error-contrato-fecha-fin" class="error-campo"></p>
+          </div>
+          <div class="campo">
+            <label for="contrato-salario">Salario anual</label>
+            <input id="contrato-salario" name="salario_anual" type="number" step="any" required aria-describedby="error-contrato-salario">
+            <p id="error-contrato-salario" class="error-campo"></p>
+          </div>
+          <div class="botones">
+            <button id="guardar-contrato" type="submit" class="principal">Registrar contrato</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
